@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('bookings', function (Blueprint $table) {
+            $table->unsignedInteger('quantity')->nullable();
+            $table->string('quantity_unit', 10)->nullable();
+        });
+
+        Schema::table('transportation_bookings', function (Blueprint $table) {
+            $table->unsignedInteger('quantity')->nullable();
+            $table->string('quantity_unit', 10)->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('transportation_bookings', function (Blueprint $table) {
+            $table->dropColumn(['quantity', 'quantity_unit']);
+        });
+
+        Schema::table('bookings', function (Blueprint $table) {
+            $table->dropColumn(['quantity', 'quantity_unit']);
+        });
+    }
+};

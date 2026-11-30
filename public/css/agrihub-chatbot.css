@@ -1,0 +1,202 @@
+.agrihub-chatbot {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 80;
+    font-family: inherit;
+}
+
+.agrihub-chatbot-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(380px, calc(100vw - 32px));
+    height: min(560px, calc(100dvh - 112px));
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border, #e1e6e3);
+    border-radius: 16px;
+    background: var(--card-bg, #fff);
+    box-shadow: 0 16px 48px rgb(22 42 31 / 22%);
+}
+
+.agrihub-chatbot-panel[hidden] {
+    display: none;
+}
+
+.agrihub-chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--primary, #0f5132);
+    color: #fff;
+}
+
+.agrihub-chatbot-header h2 {
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.agrihub-chatbot-header p {
+    margin-top: 3px;
+    color: rgb(255 255 255 / 82%);
+    font-size: 12px;
+}
+
+.agrihub-chatbot-close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 14%);
+    color: #fff;
+    cursor: pointer;
+    font-size: 23px;
+}
+
+.agrihub-chatbot-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f7f9f7;
+}
+
+.agrihub-chatbot-message {
+    max-width: 88%;
+    padding: 10px 12px;
+    border: 1px solid #e1e6e3;
+    border-radius: 12px 12px 12px 4px;
+    background: #fff;
+    color: #1f2a24;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.agrihub-chatbot-message-user {
+    align-self: flex-end;
+    border-color: #bfe6cc;
+    border-radius: 12px 12px 4px 12px;
+    background: #e5f5ea;
+}
+
+.agrihub-chatbot-typing {
+    color: #6b7a72;
+    font-style: italic;
+}
+
+.agrihub-chatbot-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 0 14px 10px;
+    background: #f7f9f7;
+}
+
+.agrihub-chatbot-suggestions[hidden] {
+    display: none;
+}
+
+.agrihub-chatbot-suggestions button {
+    padding: 6px 9px;
+    border: 1px solid #c8d8ce;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--primary, #0f5132);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.agrihub-chatbot-privacy {
+    padding: 0 14px 8px;
+    background: #f7f9f7;
+    color: #6b7a72;
+    font-size: 10px;
+}
+
+.agrihub-chatbot-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border, #e1e6e3);
+    background: #fff;
+}
+
+.agrihub-chatbot-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #e1e6e3);
+    border-radius: 9px;
+    color: var(--text, #1f2a24);
+}
+
+.agrihub-chatbot-form button {
+    padding: 0 15px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--primary, #0f5132);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.agrihub-chatbot-form button:disabled {
+    cursor: wait;
+    opacity: .65;
+}
+
+.agrihub-chatbot-status {
+    min-height: 0;
+    padding: 0 14px;
+    color: #a12e24;
+    font-size: 11px;
+}
+
+.agrihub-chatbot-status:not(:empty) {
+    padding-bottom: 10px;
+}
+
+.agrihub-chatbot-launcher {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary, #0f5132);
+    color: #fff;
+    box-shadow: 0 7px 22px rgb(15 81 50 / 28%);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.agrihub-chatbot-launcher > span:first-child {
+    font-size: 20px;
+}
+
+@media (max-width: 480px) {
+    .agrihub-chatbot {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .agrihub-chatbot-panel {
+        width: calc(100vw - 24px);
+        height: min(620px, calc(100dvh - 92px));
+    }
+
+    .agrihub-chatbot-launcher {
+        min-height: 48px;
+    }
+}
